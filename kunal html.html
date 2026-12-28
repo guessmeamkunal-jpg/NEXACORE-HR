@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaCore HR — Next-Gen People & Operations Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    .nav-pill.active {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-emerald-500/20">
+      <div class="bg-emerald-600 p-7 text-white text-center relative overflow-hidden">
+        <div class="w-14 h-14 bg-white/15 backdrop-blur-md rounded-2xl flex items-center justify-center mx-auto mb-3 border border-white/25">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">NexaCore HR</h1>
+        <p class="text-emerald-100 text-xs mt-1 font-medium">Zero-Clutter Enterprise People Suite</p>
+      </div>
+
+      <form id="loginForm" class="p-7 space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Login ID</label>
+          <input type="text" id="loginId" placeholder="Enter your Login ID" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm font-medium bg-slate-50" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
+          <input type="password" id="loginPass" placeholder="•••••••••" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm font-medium bg-slate-50" />
+        </div>
+
+        <div id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-xl">
+          Invalid credentials. Please check your Login ID and Password.
+        </div>
+
+        <button type="submit"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition duration-200 shadow-lg shadow-emerald-600/25 text-sm">
+          Sign In to Workspace →
+        </button>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Demo ID: <strong class="text-slate-600">anuj sinha</strong></span>
+          <span>Pass: <strong class="text-slate-600">123456789</strong></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" class="hidden flex-1 flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 shadow-md">
+            N
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight">NexaCore <span class="text-emerald-400">HR</span></span>
+            <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest bg-slate-800 text-emerald-300 px-2 py-0.5 rounded-full border border-slate-700">v2.4 Enterprise</span>
+          </div>
+        </div>
+
+        <!-- Navigation Pills -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70">
+          <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Dashboard</button>
+          <button onclick="switchTab('kra')" id="tab-kra" class="nav-pill text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">KRA Tracker</button>
+          <button onclick="switchTab('comm')" id="tab-comm" class="nav-pill text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Pulse & Hub</button>
+          <button onclick="switchTab('copilot')" id="tab-copilot" class="nav-pill text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">NexaAI Copilot</button>
+          <button onclick="switchTab('profile')" id="tab-profile" class="nav-pill text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">My Profile</button>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-xs font-bold text-white leading-none">Anuj Sinha</p>
+            <p class="text-[11px] text-emerald-400 mt-0.5">HR & Ops Lead • EMP-1042</p>
+          </div>
+          <button onclick="logout()" class="bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div class="md:hidden flex overflow-x-auto gap-1.5 px-4 py-2 bg-slate-800/90 border-t border-slate-700">
+        <button onclick="switchTab('dashboard')" id="mtab-dashboard" class="nav-pill active whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Dashboard</button>
+        <button onclick="switchTab('kra')" id="mtab-kra" class="nav-pill whitespace-nowrap text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold">KRA Tracker</button>
+        <button onclick="switchTab('comm')" id="mtab-comm" class="nav-pill whitespace-nowrap text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold">Pulse & Hub</button>
+        <button onclick="switchTab('copilot')" id="mtab-copilot" class="nav-pill whitespace-nowrap text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold">NexaAI</button>
+        <button onclick="switchTab('profile')" id="mtab-profile" class="nav-pill whitespace-nowrap text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold">Profile</button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="view-dashboard" class="space-y-6">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2">Workspace Active</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome back, Anuj Sinha 👋</h2>
+            <p class="text-emerald-100 text-sm mt-1 max-w-xl">Streamlined attendance, real-time KRA tracking, and instant employee voice feedback—all in one zero-clutter portal.</p>
+          </div>
+          <div class="bg-slate-950/40 backdrop-blur-md border border-white/15 rounded-2xl p-4 min-w-[230px]">
+            <div class="flex items-center justify-between text-xs text-emerald-200 mb-1">
+              <span>Shift Status</span>
+              <span id="clockBadge" class="font-bold text-emerald-400">● Checked In</span>
+            </div>
+            <p id="liveTimer" class="text-2xl font-extrabold font-mono tracking-tight">04h 18m 32s</p>
+            <button id="punchBtn" onclick="togglePunch()" class="mt-3 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition">
+              Clock Out Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold uppercase text-slate-400">Monthly Attendance</p>
+            <div class="flex items-end justify-between mt-2">
+              <h3 class="text-3xl font-extrabold text-slate-800">96.4%</h3>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg">+2.1% vs last mo</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">22 / 23 Working Days Present</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold uppercase text-slate-400">Leave Balance</p>
+            <div class="flex items-end justify-between mt-2">
+              <h3 class="text-3xl font-extrabold text-slate-800">14 Days</h3>
+              <span class="text-xs font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-lg">8 CL • 6 PL</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Next holiday: Dec 25 (Christmas)</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold uppercase text-slate-400">Q4 KRA Score</p>
+            <div class="flex items-end justify-between mt-2">
+              <h3 id="dashKraScore" class="text-3xl font-extrabold text-slate-800">84%</h3>
+              <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-lg">On Track</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">3 of 4 Key Milestones Achieved</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold uppercase text-slate-400">Team Pulse Index</p>
+            <div class="flex items-end justify-between mt-2">
+              <h3 class="text-3xl font-extrabold text-slate-800">4.7 / 5</h3>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg">High Morale</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">92% Participation in Weekly Poll</p>
+          </div>
+        </div>
+
+        <!-- Quick Leave Apply + Team Directory -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6 lg:col-span-1">
+            <h3 class="font-bold text-base text-slate-800 mb-1">1-Click Leave Request</h3>
+            <p class="text-xs text-slate-500 mb-4">Instant manager routing with zero paperwork.</p>
+            <form onsubmit="submitLeave(event)" class="space-y-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600">Leave Type</label>
+                <select id="leaveType" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50">
+                  <option>Casual Leave (CL)</option>
+                  <option>Privilege Leave (PL)</option>
+                  <option>Sick Leave (SL)</option>
+                  <option>Work From Home (WFH)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-xs font-semibold text-slate-600">From Date</label>
+                  <input type="date" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-slate-600">To Date</label>
+                  <input type="date" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-600">Reason</label>
+                <input type="text" id="leaveReason" placeholder="Brief note..." required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+              </div>
+              <button type="submit" class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl transition">
+                Submit Request
+              </button>
+            </form>
+            <div id="leaveToast" class="hidden mt-3 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
+              ✓ Leave request routed to Operations Head!
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-800">Active Operations Pod</h3>
+                <p class="text-xs text-slate-500">Live availability across your department</p>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">4 Online</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400">
+                    <th class="py-2.5">Employee</th>
+                    <th class="py-2.5">Role</th>
+                    <th class="py-2.5">Status</th>
+                    <th class="py-2.5 text-right">KRA</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  <tr>
+                    <td class="py-3 font-bold text-slate-800">Anuj Sinha (You)</td>
+                    <td class="py-3 text-slate-600">HR & Operations Lead</td>
+                    <td class="py-3"><span class="bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">In Office</span></td>
+                    <td class="py-3 text-right font-bold text-emerald-700">84%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-bold text-slate-800">Riya Verma</td>
+                    <td class="py-3 text-slate-600">Talent Acquisition Specialist</td>
+                    <td class="py-3"><span class="bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">In Office</span></td>
+                    <td class="py-3 text-right font-bold text-slate-700">91%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-bold text-slate-800">Kabir Malhotra</td>
+                    <td class="py-3 text-slate-600">Payroll & Compliance Analyst</td>
+                    <td class="py-3"><span class="bg-teal-100 text-teal-700 font-semibold px-2 py-0.5 rounded-full">Remote</span></td>
+                    <td class="py-3 text-right font-bold text-slate-700">88%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-bold text-slate-800">Sneha Nair</td>
+                    <td class="py-3 text-slate-600">Employee Engagement Partner</td>
+                    <td class="py-3"><span class="bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">In Office</span></td>
+                    <td class="py-3 text-right font-bold text-slate-700">79%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KRA TRACKER -->
+      <section id="view-kra" class="hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-800">Q4 Key Result Areas (KRA)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Transparent goal alignment with real-time weightage tracking.</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-right">
+            <span class="text-[11px] font-bold uppercase text-emerald-700 block">Weighted Completion</span>
+            <span id="kraTotalBadge" class="text-xl font-extrabold text-emerald-800">84%</span>
+          </div>
+        </div>
+
+        <div id="kraList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: COMMUNICATION HUB & PULSE POLLS -->
+      <section id="view-comm" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pulse Poll -->
+        <div class="glass-card rounded-2xl p-6 lg:col-span-1 space-y-4">
+          <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Live Employee Voice</span>
+          <h3 class="text-lg font-extrabold text-slate-800">Weekly Workplace Pulse</h3>
+          <p class="text-xs text-slate-600">How seamless was your leave & payroll experience on NexaCore HR this month?</p>
+
+          <div id="pollOptions" class="space-y-2.5 pt-2">
+            <button onclick="votePoll(0)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition text-xs font-semibold flex justify-between">
+              <span>🚀 Super Smooth & Fast</span>
+              <span id="poll-0" class="font-bold text-emerald-700">68%</span>
+            </button>
+            <button onclick="votePoll(1)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition text-xs font-semibold flex justify-between">
+              <span>👍 Good, Minor Tweaks Needed</span>
+              <span id="poll-1" class="font-bold text-slate-600">24%</span>
+            </button>
+            <button onclick="votePoll(2)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition text-xs font-semibold flex justify-between">
+              <span>🛠️ Need More Training</span>
+              <span id="poll-2" class="font-bold text-slate-600">8%</span>
+            </button>
+          </div>
+          <p id="pollStatus" class="text-[11px] text-slate-400">Click an option to record your anonymous response.</p>
+        </div>
+
+        <!-- Announcements & Feed -->
+        <div class="glass-card rounded-2xl p-6 lg:col-span-2 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-800">Townhall & Policy Feed</h3>
+            <span class="text-xs text-slate-400">Verified HR Broadcasts</span>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="newPostInput" placeholder="Post an update or appreciation note to the team..."
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button onclick="addAnnouncement()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+              Post
+            </button>
+          </div>
+
+          <div id="feedContainer" class="space-y-3 pt-2">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-emerald-800">Anuj Sinha • HR & Ops Lead</span>
+                <span class="text-[11px] text-slate-400">Today, 10:30 AM</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">Q4 KRA self-assessments are now open. Please update your milestone percentages before Friday 5:00 PM.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-slate-800">Kabir Malhotra • Payroll Team</span>
+                <span class="text-[11px] text-slate-400">Yesterday</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">Tax declaration proofs and reimbursement claims for December have been automated via Employee Self-Service.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: NEXAAI COPILOT -->
+      <section id="view-copilot" class="hidden">
+        <div class="glass-card rounded-3xl overflow-hidden max-w-4xl mx-auto border border-emerald-200">
+          <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 font-extrabold">
+                AI
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">NexaAI Policy & HR Copilot</h3>
+                <p class="text-[11px] text-emerald-300">Instant answers on Leave, Payroll, KRA & Compliance</p>
+              </div>
+            </div>
+            <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">Online</span>
+          </div>
+
+          <div id="chatBox" class="p-5 h-80 overflow-y-auto space-y-3 bg-slate-50/70 text-xs">
+            <div class="bg-white border border-slate-200 p-3.5 rounded-2xl rounded-tl-none max-w-md shadow-sm">
+              <p class="font-bold text-emerald-700 mb-1">NexaAI Copilot</p>
+              <p class="text-slate-700">Hello Anuj! Ask me anything about your leave balance, KRA weightage, payroll dates, or HR policies.</p>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white border-t border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="askCopilot('What is my leave balance?')" class="text-[11px] bg-slate-100 hover:bg-emerald-50 text-slate-700 px-3 py-1 rounded-full border border-slate-200">Check Leave Balance</button>
+              <button onclick="askCopilot('When is salary credited?')" class="text-[11px] bg-slate-100 hover:bg-emerald-50 text-slate-700 px-3 py-1 rounded-full border border-slate-200">Payroll Date</button>
+              <button onclick="askCopilot('How is KRA calculated?')" class="text-[11px] bg-slate-100 hover:bg-emerald-50 text-slate-700 px-3 py-1 rounded-full border border-slate-200">KRA Formula</button>
+            </div>
+            <form onsubmit="handleChatSubmit(event)" class="flex gap-2">
+              <input type="text" id="chatInput" placeholder="Type your HR question..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFILE -->
+      <section id="view-profile" class="hidden max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="h-28 bg-gradient-to-r from-emerald-600 to-slate-900"></div>
+          <div class="px-6 pb-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between -mt-10 mb-6 gap-4">
+              <div class="flex items-end gap-4">
+                <div class="w-20 h-20 rounded-2xl bg-slate-900 text-emerald-400 border-4 border-white flex items-center justify-center text-2xl font-extrabold shadow-md">
+                  AS
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900">Anuj Sinha</h2>
+                  <p class="text-xs font-semibold text-emerald-700">HR & Operations Lead • People Strategy</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+                Employee ID: EMP-1042
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-slate-400 font-semibold uppercase text-[10px]">Official Email</p>
+                <p class="font-bold text-slate-800 mt-1">anuj.sinha@nexacorehr.in</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-slate-400 font-semibold uppercase text-[10px]">Department & Unit</p>
+                <p class="font-bold text-slate-800 mt-1">Human Resources & Organizational Operations</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-slate-400 font-semibold uppercase text-[10px]">Work Location</p>
+                <p class="font-bold text-slate-800 mt-1">Corporate Hub — India (Hybrid)</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-slate-400 font-semibold uppercase text-[10px]">System Access Level</p>
+                <p class="font-bold text-emerald-700 mt-1">Administrator & ESS Verified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500">
+      NexaCore HR Suite • Built & Managed by <strong class="text-slate-700">Anuj Sinha</strong> • Zero-Clutter HRMS Architecture
+    </footer>
+  </div>
+
+  <script>
+    // Authentication Logic
+    const loginForm = document.getElementById('loginForm');
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const loginError = document.getElementById('loginError');
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const idVal = document.getElementById('loginId').value.trim().toLowerCase();
+      const passVal = document.getElementById('loginPass').value.trim();
+
+      if (idVal === 'anuj sinha' && passVal === '123456789') {
+        loginError.classList.add('hidden');
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        renderKRAs();
+      } else {
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    function logout() {
+      appShell.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      document.getElementById('loginPass').value = '';
+    }
+
+    // Tab Switching
+    const tabs = ['dashboard', 'kra', 'comm', 'copilot', 'profile'];
+    function switchTab(target) {
+      tabs.forEach(t => {
+        document.getElementById('view-' + t).classList.add('hidden');
+        const btn = document.getElementById('tab-' + t);
+        const mbtn = document.getElementById('mtab-' + t);
+        if (btn) { btn.classList.remove('active'); btn.classList.add('text-slate-300'); }
+        if (mbtn) { mbtn.classList.remove('active'); mbtn.classList.add('text-slate-300'); }
+      });
+      document.getElementById('view-' + target).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + target);
+      const activeMbtn = document.getElementById('mtab-' + target);
+      if (activeBtn) { activeBtn.classList.add('active'); activeBtn.classList.remove('text-slate-300'); }
+      if (activeMbtn) { activeMbtn.classList.add('active'); activeMbtn.classList.remove('text-slate-300'); }
+    }
+
+    // Live Shift Timer
+    let seconds = 4 * 3600 + 18 * 60 + 32;
+    let checkedIn = true;
+    setInterval(() => {
+      if (!checkedIn) return;
+      seconds++;
+      const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('liveTimer').textContent = `${h}h ${m}m ${s}s`;
+    }, 1000);
+
+    function togglePunch() {
+      checkedIn = !checkedIn;
+      const btn = document.getElementById('punchBtn');
+      const badge = document.getElementById('clockBadge');
+      if (checkedIn) {
+        btn.textContent = 'Clock Out Now';
+        btn.className = 'mt-3 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition';
+        badge.textContent = '● Checked In';
+        badge.className = 'font-bold text-emerald-400';
+      } else {
+        btn.textContent = 'Clock In Again';
+        btn.className = 'mt-3 w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2 rounded-xl transition';
+        badge.textContent = '● On Break / Out';
+        badge.className = 'font-bold text-amber-300';
+      }
+    }
+
+    // Leave Toast
+    function submitLeave(e) {
+      e.preventDefault();
+      const toast = document.getElementById('leaveToast');
+      toast.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Interactive KRA Data
+    const kras = [
+      { title: 'Onboarding Turnaround Reduction', weight: 30, progress: 90, desc: 'Digitize new-hire document verification under 24 hours.' },
+      { title: 'Monthly Pulse Survey Adoption', weight: 25, progress: 85, desc: 'Maintain >90% response rate across all operational units.' },
+      { title: 'Zero-Error Payroll Reconciliation', weight: 25, progress: 80, desc: 'Automate attendance sync before the 28th of every month.' },
+      { title: 'Manager KRA Review Compliance', weight: 20, progress: 78, desc: 'Ensure 100% quarterly feedback documentation.' }
+    ];
+
+    function renderKRAs() {
+      const container = document.getElementById('kraList');
+      container.innerHTML = '';
+      let weightedSum = 0;
+
+      kras.forEach((item, idx) => {
+        weightedSum += (item.progress * item.weight) / 100;
+        container.innerHTML += `
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Weightage: ${item.weight}%</span>
+                <h4 class="font-bold text-sm text-slate-800 mt-1.5">${item.title}</h4>
+              </div>
+              <span class="text-sm font-extrabold text-emerald-700">${item.progress}%</span>
+            </div>
+            <p class="text-xs text-slate-500">${item.desc}</p>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: ${item.progress}%"></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button onclick="updateKRA(${idx}, -5)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">-5%</button>
+              <button onclick="updateKRA(${idx}, 5)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800">+5%</button>
+            </div>
+          </div>
+        `;
+      });
+
+      const finalScore = Math.round(weightedSum) + '%';
+      document.getElementById('kraTotalBadge').textContent = finalScore;
+      document.getElementById('dashKraScore').textContent = finalScore;
+    }
+
+    function updateKRA(index, delta) {
+      kras[index].progress = Math.min(100, Math.max(0, kras[index].progress + delta));
+      renderKRAs();
+    }
+
+    // Pulse Poll Voting
+    let pollCounts = [68, 24, 8];
+    let hasVoted = false;
+    function votePoll(idx) {
+      if (!hasVoted) {
+        pollCounts[idx] += 2;
+        hasVoted = true;
+      }
+      const total = pollCounts.reduce((a, b) => a + b, 0);
+      pollCounts.forEach((c, i) => {
+        document.getElementById('poll-' + i).textContent = Math.round((c / total) * 100) + '%';
+      });
+      document.getElementById('pollStatus').textContent = '✓ Thank you, Anuj! Your pulse vote has been recorded.';
+      document.getElementById('pollStatus').classList.add('text-emerald-700', 'font-semibold');
+    }
+
+    // Communication Feed Post
+    function addAnnouncement() {
+      const input = document.getElementById('newPostInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const feed = document.getElementById('feedContainer');
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200';
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-bold text-emerald-800">Anuj Sinha • HR & Ops Lead</span>
+          <span class="text-[11px] text-emerald-600">Just now</span>
+        </div>
+        <p class="text-xs text-slate-700 leading-relaxed">${text}</p>
+      `;
+      feed.prepend(card);
+      input.value = '';
+    }
+
+    // NexaAI Copilot
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const q = input.value.trim();
+      if (!q) return;
+      askCopilot(q);
+      input.value = '';
+    }
+
+    function askCopilot(question) {
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-emerald-600 text-white p-3 rounded-2xl rounded-tr-none max-w-md shadow-sm">
+            ${question}
+          </div>
+        </div>
+      `;
+
+      let reply = "I've logged your query under Anuj Sinha's workspace. Our HR policy handbook specifies 24-hour SLA for all operational requests.";
+      const lower = question.toLowerCase();
+      if (lower.includes('leave')) {
+        reply = "You currently have 14 paid leaves available (8 Casual Leaves and 6 Privilege Leaves). You can apply directly from the Dashboard.";
+      } else if (lower.includes('salary') || lower.includes('payroll')) {
+        reply = "Payroll is processed on the 28th of every month, and salary slips are auto-published to your ESS portal on the last working day.";
+      } else if (lower.includes('kra')) {
+        reply = "Your Q4 KRA score is calculated using weighted milestones: Onboarding (30%), Pulse Adoption (25%), Payroll Sync (25%), and Reviews (20%).";
+      }
+
+      setTimeout(() => {
+        box.innerHTML += `
+          <div class="bg-white border border-slate-200 p-3.5 rounded-2xl rounded-tl-none max-w-md shadow-sm">
+            <p class="font-bold text-emerald-700 mb-1">NexaAI Copilot</p>
+            <p class="text-slate-700">${reply}</p>
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+    }
+  </script>
+</body>
+</html>
